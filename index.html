@@ -237,6 +237,53 @@
     </footer>
   </div>
 
+  <!-- Category Services & Pricing Modal -->
+  <div
+    id="detailModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#231919]/50 backdrop-blur-[2px] p-0 sm:p-4"
+  >
+    <div
+      id="detailModalCard"
+      class="w-full max-w-[520px] max-h-[88vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-[#FAF6F4] border border-[#C89D7C]/70 shadow-2xl overflow-hidden"
+    >
+      <div class="flex items-start justify-between gap-3 bg-white border-b border-[#C89D7C]/45 px-5 py-4">
+        <div class="min-w-0">
+          <span id="modalBadge" class="inline-block rounded-md bg-[#F3E8E4] text-[#7A2E3A] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 mb-1"></span>
+          <h2 id="modalTitle" class="font-display text-lg sm:text-xl font-semibold text-[#231919] leading-snug"></h2>
+          <p id="modalSubtitle" class="text-xs text-[#6E5C5C] mt-0.5"></p>
+        </div>
+        <button
+          type="button"
+          id="closeModalBtn"
+          aria-label="Close modal"
+          class="w-9 h-9 rounded-full bg-[#F3E8E4] hover:bg-[#EAD8D2] text-[#231919] font-bold flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="modalBody" class="p-5 overflow-y-auto space-y-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="bg-white border-t border-[#C89D7C]/45 px-5 py-3.5 flex items-center justify-between gap-3">
+        <span id="modalSelectionBanner" class="text-xs font-medium text-[#6E5C5C] truncate"></span>
+        <a
+          id="modalBookBtn"
+          href="https://beautyspace.studio/book"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 inline-flex items-center justify-center rounded-xl bg-[#7A2E3A] hover:bg-[#61222C] text-white text-xs font-semibold px-4 py-2.5 transition-colors"
+        >
+          Book Now ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- =========================================================================
        TRILINGUAL CONFIGURATION BLOCK (Armenian 'hy', English 'en', Russian 'ru')
        ========================================================================= -->
@@ -256,23 +303,23 @@
       ],
       linkMeta: [
         {
-          url: 'https://beautyspace.studio/nails',
+          id: 'nails',
           thumb: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=160&q=80'
         },
         {
-          url: 'https://beautyspace.studio/brows-lashes',
+          id: 'brows-lashes',
           thumb: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=160&q=80'
         },
         {
-          url: 'https://beautyspace.studio/skin',
+          id: 'skin',
           thumb: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=160&q=80'
         },
         {
-          url: 'https://beautyspace.studio/gifts',
+          id: 'gifts',
           thumb: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=160&q=80'
         },
         {
-          url: 'https://beautyspace.studio/aftercare',
+          id: 'aftercare',
           thumb: 'https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=160&q=80'
         }
       ]
@@ -315,31 +362,65 @@
         mapsText: 'Բացել քարտեզում',
         links: [
           {
+            id: 'nails',
             title: 'Մատնահարդարում · BIAB, Գել և Դիզայն',
             subtitle: 'Խնամված կուտիկուլա, նուրբ երանգներ և ժամանակակից դիզայն',
-            badge: 'Հայտնի'
+            badge: 'Հայտնի',
+            items: [
+              { name: 'BIAB Ամրացնող Մատնահարդարում', desc: 'Կուտիկուլայի մշակում և կառուցվածքային գել', duration: '60 րոպե', price: '14,000 ֏' },
+              { name: 'Գելային Երկարացում (Form / Tips)', desc: 'Բնական երկարություն և ձևի ընտրություն', duration: '90 րոպե', price: '19,000 ֏' },
+              { name: 'Chrome / Ֆրենչ / Անհատական Դիզայն', desc: 'Հավելյալ դիզայն՝ հիմնական մատնահարդարմանը', duration: '+15–20 րոպե', price: '+3,500 ֏' },
+              { name: 'Հին Գելի Հեռացում և Խնամք', desc: 'Նուրբ հեռացում և սնուցող յուղ', duration: '25 րոպե', price: '4,000 ֏' }
+            ]
           },
           {
+            id: 'brows-lashes',
             title: 'Հոնքեր և Թարթիչներ · Լամինացիա',
             subtitle: 'Բնական ծավալ և խնամված տեսք առանց ծանրացման',
-            badge: ''
+            badge: '',
+            items: [
+              { name: 'Հոնքերի Լամինացիա + Ներկում + Ձևավորում', desc: 'Հոնքերի ֆիքսում, երանգավորում և քունքային/պինցետային մաքրում', duration: '45 րոպե', price: '12,000 ֏' },
+              { name: 'Թարթիչների Կերատինային Լամինացիա + Ներկում', desc: 'Բնական կորություն և սնուցող բաղադրություն', duration: '50 րոպե', price: '15,000 ֏' },
+              { name: 'Duo Կոմբո · Հոնքեր և Թարթիչներ', desc: 'Մեկ այցով համալիր լամինացիա', duration: '85 րոպե', price: '24,000 ֏' }
+            ]
           },
           {
+            id: 'skin',
             title: 'Մաշկի Խնամք · Խոնավացնող Պրոցեդուրաներ',
             subtitle: 'Անհատական խնամք, նուրբ պիլինգ և հանգստացնող LED թերապիա',
-            badge: ''
+            badge: '',
+            items: [
+              { name: 'Խոնավացնող և Փայլ Հաղորդող Խնամք', desc: 'Պատնեշի վերականգնում, մերսում և դիմակ', duration: '60 րոպե', price: '22,000 ֏' },
+              { name: 'Նուրբ Ֆերմենտային Պիլինգ + LED Կարմիր Լույս', desc: 'Զգայուն մաշկի հանգստացում և հարթեցում', duration: '50 րոպե', price: '18,500 ֏' },
+              { name: 'Դասական Մաքրում և Խնամք', desc: 'Խորը մաքրում և հանգստացնող շիճուկ', duration: '75 րոպե', price: '20,000 ֏' }
+            ]
           },
           {
+            id: 'gifts',
             title: 'Նվեր Քարտեր և Հարսանեկան Ամրագրումներ',
             subtitle: 'Թվային նվեր քարտեր և խմբային այցեր հատուկ առիթների համար',
-            badge: 'Նվեր'
+            badge: 'Նվեր',
+            items: [
+              { name: 'Թվային Նվեր Քարտ (Ազատ Գումարով)', desc: 'Ուղարկվում է ակնթարթորեն էլ․ փոստով կամ մեսենջերով', duration: 'Գործում է 6 ամիս', price: '10,000 ֏-ից' },
+              { name: 'Հարսանեկան / Տոնական Խմբային Այց (3–6 անձ)', desc: 'Առանձնացված սրահ և համակարգված ժամանակացույց', duration: '2.5–4 ժամ', price: '65,000 ֏-ից' },
+              { name: 'Մասնավոր Ամրագրում (Արտաժամյա)', desc: 'Ստուդիայի ամբողջական կամ մասնակի փակում հատուկ օրվա համար', duration: 'Ըստ պահանջի', price: '35,000 ֏-ից' }
+            ]
           },
           {
+            id: 'aftercare',
             title: 'Խնամքի Ուղեցույց և Նախապատրաստում',
             subtitle: 'Ինչպես պատրաստվել այցին և երկար պահպանել արդյունքը',
-            badge: ''
+            badge: '',
+            items: [
+              { name: 'Մատնահարդարումից Առաջ և Հետո', desc: 'Մի՛ կտրեք կուտիկուլան ինքնուրույն; օգտագործեք կուտիկուլայի յուղ ամեն օր', duration: 'Ամենօրյա խնամք', price: 'Անվճար' },
+              { name: 'Լամինացիայից Հետո (Առաջին 24 Ժամ)', desc: 'Խուսափեք ջրից, շոգից և շփումից առաջին 24 ժամում', duration: '24 ժամ', price: 'Անվճար' },
+              { name: 'Դեմքի Խնամքից Առաջ և Հետո', desc: 'Մի՛ կիրառեք ռետինոլ կամ թթուներ այցից 48 ժամ առաջ և հետո; օգտագործեք SPF', duration: '48 ժամ', price: 'Անվճար' }
+            ]
           }
         ],
+        modalBookBtn: 'Ամրագրել ↗',
+        modalSelectedPrefix: 'Ընտրված է՝',
+        modalDefaultHint: 'Ընտրեք ծառայություն՝ մանրամասնելու համար',
         footerPrimary: 'Beauty Space · @beautyspace',
         footerSecondary: 'Ցուցադրական բիո-էջ · Օրինակելի ծառայություններ և հղումներ'
       },
@@ -380,31 +461,65 @@
         mapsText: 'Open in Maps',
         links: [
           {
+            id: 'nails',
             title: 'Nail Bar · BIAB, Gel Extensions & Nail Art',
             subtitle: 'Clean cuticle work, sheer tints & custom chrome finishes',
-            badge: 'Popular'
+            badge: 'Popular',
+            items: [
+              { name: 'BIAB / Structured Gel Manicure', desc: 'E-file cuticle prep, builder base & glossy top coat', duration: '60 min', price: '$55' },
+              { name: 'Gel Extensions (Soft Gel / Sculpted)', desc: 'Custom length & almond, square, or oval shape', duration: '90 min', price: '$75' },
+              { name: 'Chrome, French or Custom Nail Art', desc: 'Add-on art tier on top of structured manicure', duration: '+15–20 min', price: '+$15' },
+              { name: 'Gentle Gel Removal & Cuticle Oil', desc: 'Safe soak-off or wrap removal with conditioning balm', duration: '25 min', price: '$18' }
+            ]
           },
           {
+            id: 'brows-lashes',
             title: 'Brows & Lashes · Lamination & Lash Lift',
             subtitle: 'Fluffy lifted brows & natural curl without heavy extensions',
-            badge: ''
+            badge: '',
+            items: [
+              { name: 'Brow Lamination, Tint & Shaping', desc: 'Lifting lotion, custom tint, wax/tweezers & nourish oil', duration: '45 min', price: '$48' },
+              { name: 'Keratin Lash Lift & Tint', desc: 'Natural root lift, rich tint & keratin infusion', duration: '50 min', price: '$62' },
+              { name: 'Brow + Lash Lift Combo', desc: 'Full brow and lash lift session in one visit', duration: '85 min', price: '$98' }
+            ]
           },
           {
+            id: 'skin',
             title: 'Skin Bar · Barrier Repair & Glow Facials',
             subtitle: 'Tailored hydration, gentle exfoliation & LED calm therapy',
-            badge: ''
+            badge: '',
+            items: [
+              { name: 'Hydra-Glow Custom Facial', desc: 'Barrier-safe cleanse, enzyme polish, massage & mask', duration: '60 min', price: '$85' },
+              { name: 'Gentle Exfoliation + LED Calm Therapy', desc: 'Low-irritation resurfacing with red/near-IR LED light', duration: '50 min', price: '$72' },
+              { name: 'Deep Pore Detox & Soothing Finish', desc: 'Targeted congestion care & calming recovery serum', duration: '75 min', price: '$92' }
+            ]
           },
           {
+            id: 'gifts',
             title: 'Gift Cards & Bridal / Event Group Bookings',
             subtitle: 'Digital e-cards & private chair blocks for special days',
-            badge: 'Gift'
+            badge: 'Gift',
+            items: [
+              { name: 'Digital E-Gift Card', desc: 'Instant delivery by email or link · Valid 6 months', duration: 'Any amount', price: 'From $40' },
+              { name: 'Bridal / Event Group Block (3–6 Guests)', desc: 'Coordinated timeline & reserved chairs for your party', duration: '2.5–4 hrs', price: 'From $240' },
+              { name: 'Private Studio Session', desc: 'Dedicated artist or suite booking for milestones', duration: 'Custom', price: 'From $130' }
+            ]
           },
           {
+            id: 'aftercare',
             title: 'Aftercare Guide & Prep Checklist',
             subtitle: 'How to prep before your visit & keep results lasting longer',
-            badge: ''
+            badge: '',
+            items: [
+              { name: 'Nail Prep & Aftercare', desc: 'Skip cutting cuticles beforehand; apply cuticle oil daily & wear gloves for chores', duration: 'Daily routine', price: 'Included' },
+              { name: 'Brow & Lash Lift Aftercare', desc: 'Keep brows & lashes dry, steam-free, and untouched for the first 24 hours', duration: 'First 24 hrs', price: 'Included' },
+              { name: 'Facial Prep & Recovery', desc: 'Pause retinoids & exfoliating acids 48 hrs before/after; wear SPF daily', duration: '48-hr window', price: 'Included' }
+            ]
           }
         ],
+        modalBookBtn: 'Book Now ↗',
+        modalSelectedPrefix: 'Selected:',
+        modalDefaultHint: 'Tap an item to highlight for booking',
         footerPrimary: 'Beauty Space · @beautyspace',
         footerSecondary: 'Illustrative case-study link-in-bio page · Sample services & links'
       },
@@ -445,37 +560,73 @@
         mapsText: 'Открыть на карте',
         links: [
           {
+            id: 'nails',
             title: 'Ногтевой сервис · BIAB, Гель и Дизайн',
             subtitle: 'Аккуратный маникюр, нюдовые оттенки и трендовые покрытия',
-            badge: 'Хит'
+            badge: 'Хит',
+            items: [
+              { name: 'BIAB / Укрепляющий Гель-Маникюр', desc: 'Обработка кутикулы, укрепление базой и глянцевый топ', duration: '60 мин', price: '4 500 ₽' },
+              { name: 'Наращивание Ногтей Гелем', desc: 'Подбор длины и формы (миндаль, квадрат, овал)', duration: '90 мин', price: '6 200 ₽' },
+              { name: 'Втирка, Френч или Дизайн', desc: 'Доплата к базовому маникюру за дизайн', duration: '+15–20 мин', price: '+1 200 ₽' },
+              { name: 'Бережное Снятие Покрытия + Уход', desc: 'Аккуратное снятие и масло для кутикулы', duration: '25 мин', price: '1 400 ₽' }
+            ]
           },
           {
+            id: 'brows-lashes',
             title: 'Брови и Ресницы · Ламинирование',
             subtitle: 'Естественный изгиб и ухоженные брови без утяжеления',
-            badge: ''
+            badge: '',
+            items: [
+              { name: 'Ламинирование, Окрашивание и Коррекция Бровей', desc: 'Укладка, подбор оттенка и уход составами', duration: '45 мин', price: '3 800 ₽' },
+              { name: 'Кератиновое Ламинирование Ресниц + Окрашивание', desc: 'Прикорневой лифтинг, оттенок и питание', duration: '50 мин', price: '4 900 ₽' },
+              { name: 'Комплекс Брови + Ресницы', desc: 'Ламинирование бровей и ресниц за один визит', duration: '85 мин', price: '7 800 ₽' }
+            ]
           },
           {
+            id: 'skin',
             title: 'Уход за Кожей · Увлажнение и Сияние',
             subtitle: 'Индивидуальные программы, мягкий пилинг и LED-терапия',
-            badge: ''
+            badge: '',
+            items: [
+              { name: 'Увлажняющий Уход для Сияния Кожи', desc: 'Восстановление барьера, массаж и маска', duration: '60 мин', price: '6 800 ₽' },
+              { name: 'Мягкий Пилинг + LED-Терапия', desc: 'Деликатное обновление и успокаивающий свет', duration: '50 мин', price: '5 600 ₽' },
+              { name: 'Глубокое Очищение и Восстановление', desc: 'Бережная чистка и успокаивающая сыворотка', duration: '75 мин', price: '7 200 ₽' }
+            ]
           },
           {
+            id: 'gifts',
             title: 'Подарочные Сертификаты и Свадебные Брони',
             subtitle: 'Электронные сертификаты и запись для особых событий',
-            badge: 'Подарок'
+            badge: 'Подарок',
+            items: [
+              { name: 'Электронный Подарочный Сертификат', desc: 'Мгновенная отправка · Срок действия 6 месяцев', duration: 'Любой номинал', price: 'От 3 000 ₽' },
+              { name: 'Свадебная / Праздничная Бронь (3–6 гостей)', desc: 'Согласованный тайминг и места для вашей компании', duration: '2.5–4 ч', price: 'От 18 000 ₽' },
+              { name: 'Индивидуальный Блок в Студии', desc: 'Выделенное время мастера для особого дня', duration: 'По запросу', price: 'От 9 500 ₽' }
+            ]
           },
           {
+            id: 'aftercare',
             title: 'Памятка по Уходу и Подготовке к Визиту',
             subtitle: 'Как подготовиться к процедуре и сохранить эффект надолго',
-            badge: ''
+            badge: '',
+            items: [
+              { name: 'Маникюр: Подготовка и Уход', desc: 'Не срезайте кутикулу сами; наносите масло ежедневно и мойте посуду в перчатках', duration: 'Ежедневно', price: 'Бесплатно' },
+              { name: 'Ламинирование: Первые 24 Часа', desc: 'Не мочите, не распаривайте и не трите зону бровей и ресниц первые сутки', duration: '24 часа', price: 'Бесплатно' },
+              { name: 'Уход за Лицом: До и После', desc: 'Исключите ретинол и кислоты за 48 ч до/после; используйте SPF каждый день', duration: '48 часов', price: 'Бесплатно' }
+            ]
           }
         ],
+        modalBookBtn: 'Записаться ↗',
+        modalSelectedPrefix: 'Выбрано:',
+        modalDefaultHint: 'Нажмите на услугу для выбора',
         footerPrimary: 'Beauty Space · @beautyspace',
         footerSecondary: 'Демонстрационная страница ссылок · Пример услуг и прайса'
       }
     };
 
     let currentLang = 'en';
+    let activeCategoryId = null;
+    let selectedServiceName = '';
 
     // =========================================================================
     // RENDER & INTERACTIVITY LOGIC
@@ -576,13 +727,12 @@
       const listEl = document.getElementById('stackedLinksList');
       listEl.innerHTML = t.links
         .map((lnk, index) => {
-          const meta = SHARED_ASSETS.linkMeta[index] || { url: '#', thumb: '' };
+          const meta = SHARED_ASSETS.linkMeta[index] || { id: lnk.id, thumb: '' };
           return `
-          <a
-            href="${meta.url}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="link-card group flex items-center gap-3.5 w-full rounded-2xl bg-white border border-[#C89D7C]/55 p-2.5 sm:p-3 text-left shadow-2xs"
+          <button
+            type="button"
+            data-category-id="${meta.id}"
+            class="link-card group flex items-center gap-3.5 w-full rounded-2xl bg-white border border-[#C89D7C]/55 p-2.5 sm:p-3 text-left shadow-2xs cursor-pointer"
           >
             <img
               src="${meta.thumb}"
@@ -606,10 +756,97 @@
             <span class="text-[#C89D7C] group-hover:text-[#7A2E3A] group-hover:translate-x-0.5 transition-all pr-1.5 text-sm font-bold shrink-0" aria-hidden="true">
               ›
             </span>
-          </a>
+          </button>
         `;
         })
         .join('');
+
+      listEl.querySelectorAll('[data-category-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openCategoryModal(btn.getAttribute('data-category-id'));
+        });
+      });
+    }
+
+    function renderModalContent() {
+      if (!activeCategoryId) return;
+      const t = TRANSLATIONS[currentLang];
+      const category = t.links.find((item) => item.id === activeCategoryId);
+      if (!category) return;
+
+      const badgeEl = document.getElementById('modalBadge');
+      if (category.badge) {
+        badgeEl.textContent = category.badge;
+        badgeEl.classList.remove('hidden');
+      } else {
+        badgeEl.classList.add('hidden');
+      }
+
+      document.getElementById('modalTitle').textContent = category.title;
+      document.getElementById('modalSubtitle').textContent = category.subtitle;
+      document.getElementById('modalBookBtn').textContent = t.modalBookBtn;
+
+      const bannerEl = document.getElementById('modalSelectionBanner');
+      bannerEl.textContent = selectedServiceName
+        ? `${t.modalSelectedPrefix} ${selectedServiceName}`
+        : t.modalDefaultHint;
+
+      const bodyEl = document.getElementById('modalBody');
+      bodyEl.innerHTML = category.items
+        .map((item) => {
+          const isSelected = selectedServiceName === item.name;
+          return `
+          <button
+            type="button"
+            data-service-name="${item.name.replace(/"/g, '&quot;')}"
+            class="w-full text-left rounded-2xl border p-3.5 transition-colors cursor-pointer ${
+              isSelected
+                ? 'bg-[#F3E8E4] border-[#7A2E3A] shadow-2xs'
+                : 'bg-white hover:bg-[#F3E8E4]/55 border-[#C89D7C]/50'
+            }"
+          >
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-sm font-semibold text-[#231919]">${item.name}</p>
+                <p class="text-xs text-[#6E5C5C] mt-0.5 leading-relaxed">${item.desc}</p>
+                <span class="inline-block mt-1.5 text-[11px] font-medium text-[#6E5C5C]">${item.duration}</span>
+              </div>
+              <span class="text-sm font-bold text-[#7A2E3A] shrink-0">${item.price}</span>
+            </div>
+          </button>
+        `;
+        })
+        .join('');
+
+      bodyEl.querySelectorAll('[data-service-name]').forEach((srvBtn) => {
+        srvBtn.addEventListener('click', () => {
+          selectedServiceName = srvBtn.getAttribute('data-service-name') || '';
+          const bookingUrl = new URL(SHARED_ASSETS.bookingUrl);
+          bookingUrl.searchParams.set('category', activeCategoryId);
+          if (selectedServiceName) {
+            bookingUrl.searchParams.set('service', selectedServiceName);
+          }
+          document.getElementById('modalBookBtn').href = bookingUrl.toString();
+          renderModalContent();
+        });
+      });
+    }
+
+    function openCategoryModal(categoryId) {
+      activeCategoryId = categoryId;
+      selectedServiceName = '';
+      document.getElementById('modalBookBtn').href = `${SHARED_ASSETS.bookingUrl}?category=${encodeURIComponent(categoryId)}`;
+      renderModalContent();
+      document.getElementById('detailModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      document.getElementById('closeModalBtn').focus();
+    }
+
+    function closeCategoryModal() {
+      activeCategoryId = null;
+      selectedServiceName = '';
+      document.getElementById('detailModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
     }
 
     function renderFooter(t) {
@@ -624,6 +861,9 @@
       renderFeaturedAndDrawers(t);
       renderStackedLinks(t);
       renderFooter(t);
+      if (activeCategoryId) {
+        renderModalContent();
+      }
     }
 
     function setupDrawer(btnId, drawerId, chevronId) {
@@ -678,6 +918,20 @@
 
     document.getElementById('langSelect').addEventListener('change', (e) => {
       applyLanguage(e.target.value);
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeCategoryModal);
+
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') {
+        closeCategoryModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeCategoryId) {
+        closeCategoryModal();
+      }
     });
 
     window.addEventListener('DOMContentLoaded', () => {
