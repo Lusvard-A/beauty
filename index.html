@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">Beauty Space (@beautyspace) — Link in Bio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Fraunces"', 'Georgia', 'serif']
+          },
+          colors: {
+            ivory: '#FAF6F4',
+            blush: '#F3E8E4',
+            espresso: '#231919',
+            taupe: '#6E5C5C',
+            rosewood: '#7A2E3A',
+            champagne: '#C89D7C'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F4;
+      background-image: radial-gradient(circle at 50% 0%, rgba(200, 157, 124, 0.16), transparent 58%);
+      color: #231919;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .link-card {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .link-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -10px rgba(122, 46, 58, 0.22);
+      border-color: #C89D7C;
+    }
+    .link-card:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center px-4 py-7 sm:py-11 selection:bg-[#F3E8E4] selection:text-[#7A2E3A]">
+
+  <!-- Main Linktree-Style Column -->
+  <div class="w-full max-w-[540px] flex-1 flex flex-col">
+
+    <!-- Top Share / Copy Micro-Bar -->
+    <div class="flex items-center justify-between gap-2 mb-5">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-[#F3E8E4] border border-[#C89D7C]/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#7A2E3A]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#7A2E3A]"></span>
+        <span id="demoPill">Case Study · Beauty Space</span>
+      </span>
+
+      <button
+        type="button"
+        id="shareProfileBtn"
+        class="inline-flex items-center gap-1.5 min-h-[38px] rounded-full bg-white hover:bg-[#F3E8E4] text-[#231919] border border-[#C89D7C]/60 px-3.5 py-1.5 text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
+        aria-label="Copy Beauty Space profile link"
+      >
+        <svg class="w-3.5 h-3.5 text-[#7A2E3A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+          <polyline points="16 6 12 2 8 6" />
+          <line x1="12" y1="2" x2="12" y2="15" />
+        </svg>
+        <span id="shareBtnLabel">Share</span>
+      </button>
+    </div>
+
+    <!-- Profile Header: Circular Avatar, Handle & Bio -->
+    <header class="text-center mb-6">
+      <div class="relative w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-3.5">
+        <div class="w-full h-full rounded-full p-1 bg-gradient-to-tr from-[#7A2E3A] via-[#C89D7C] to-[#F3E8E4] shadow-md">
+          <img
+            id="studioAvatar"
+            src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=320&q=80"
+            alt="Beauty Space salon avatar"
+            class="w-full h-full rounded-full object-cover bg-[#F3E8E4]"
+          />
+        </div>
+      </div>
+
+      <h1 id="studioName" class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#231919]">
+        Beauty Space
+      </h1>
+      <p id="studioHandle" class="text-xs sm:text-sm font-semibold text-[#7A2E3A] mt-0.5">
+        @beautyspace
+      </p>
+      <p id="studioBio" class="text-sm text-[#6E5C5C] leading-relaxed max-w-md mx-auto mt-2.5">
+        Modern manicure, brow &amp; lash bar, and glow facial studio · Calm aesthetic · Book online below ✨
+      </p>
+
+      <!-- Social Icon Row -->
+      <div id="socialRow" class="flex items-center justify-center gap-2.5 mt-4" aria-label="Social links">
+        <!-- Populated by JS -->
+      </div>
+    </header>
+
+    <!-- Featured Highlight Card (Booking + Expandable Service Menu & Hours/Location Drawers) -->
+    <section aria-label="Featured booking and studio details" class="rounded-3xl bg-white border border-[#C89D7C]/65 shadow-sm p-4 sm:p-5 mb-4">
+      <div class="flex items-start justify-between gap-3 mb-3.5">
+        <div>
+          <span id="featuredBadge" class="inline-block rounded-md bg-[#F3E8E4] text-[#7A2E3A] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 mb-1">
+            Featured
+          </span>
+          <h2 id="featuredTitle" class="font-display text-lg sm:text-xl font-semibold text-[#231919] leading-snug">
+            Reserve Your Chair or Facial
+          </h2>
+          <p id="featuredSub" class="text-xs text-[#6E5C5C] mt-0.5">
+            Instant appointment requests · Transparent studio pricing
+          </p>
+        </div>
+        <span class="w-10 h-10 rounded-2xl bg-[#F3E8E4] border border-[#C89D7C]/50 text-[#7A2E3A] flex items-center justify-center shrink-0 font-display text-lg">
+          ✦
+        </span>
+      </div>
+
+      <a
+        id="featuredPrimaryBtn"
+        href="#booking"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center justify-center w-full min-h-[46px] rounded-2xl bg-[#7A2E3A] hover:bg-[#61222C] text-white text-sm font-semibold px-4 py-2.5 shadow-xs transition-colors"
+      >
+        Book Appointment Online
+      </a>
+
+      <!-- Expandable Drawer Triggers: Service Menu & Hours + Location -->
+      <div class="grid grid-cols-2 gap-2.5 mt-3">
+        <button
+          type="button"
+          id="toggleMenuDrawerBtn"
+          aria-expanded="false"
+          aria-controls="serviceMenuDrawer"
+          class="min-h-[42px] rounded-xl bg-[#F3E8E4] hover:bg-[#EAD8D2] border border-[#C89D7C]/55 text-[#231919] text-xs font-semibold px-3 py-2 flex items-center justify-between gap-1.5 transition-colors cursor-pointer"
+        >
+          <span id="menuDrawerBtnText">Service Menu</span>
+          <span id="menuDrawerChevron" class="text-[#7A2E3A] font-bold">↓</span>
+        </button>
+
+        <button
+          type="button"
+          id="toggleHoursDrawerBtn"
+          aria-expanded="false"
+          aria-controls="hoursLocationDrawer"
+          class="min-h-[42px] rounded-xl bg-[#F3E8E4] hover:bg-[#EAD8D2] border border-[#C89D7C]/55 text-[#231919] text-xs font-semibold px-3 py-2 flex items-center justify-between gap-1.5 transition-colors cursor-pointer"
+        >
+          <span id="hoursDrawerBtnText">Hours &amp; Location</span>
+          <span id="hoursDrawerChevron" class="text-[#7A2E3A] font-bold">↓</span>
+        </button>
+      </div>
+
+      <!-- Expandable Drawer 1: Service Menu -->
+      <div id="serviceMenuDrawer" class="hidden mt-3.5 pt-3.5 border-t border-[#C89D7C]/40 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 id="serviceMenuHeading" class="text-xs font-bold uppercase tracking-wider text-[#7A2E3A]">
+            Popular Treatments &amp; Base Rates
+          </h3>
+          <span id="serviceMenuNote" class="text-[11px] text-[#6E5C5C]">Sample menu</span>
+        </div>
+        <div id="serviceMenuList" class="divide-y divide-[#C89D7C]/30 text-xs">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Expandable Drawer 2: Hours & Location -->
+      <div id="hoursLocationDrawer" class="hidden mt-3.5 pt-3.5 border-t border-[#C89D7C]/40 space-y-3 text-xs">
+        <div>
+          <h3 id="hoursHeading" class="text-xs font-bold uppercase tracking-wider text-[#7A2E3A] mb-1.5">
+            Salon Hours
+          </h3>
+          <div id="hoursList" class="space-y-1 text-[#231919]">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div class="pt-2.5 border-t border-[#C89D7C]/30">
+          <h3 id="locationHeading" class="text-xs font-bold uppercase tracking-wider text-[#7A2E3A] mb-1">
+            Studio Address
+          </h3>
+          <p id="addressText" class="text-[#231919] font-medium"></p>
+          <p id="landmarkText" class="text-[#6E5C5C] mt-0.5"></p>
+          <a
+            id="mapsLink"
+            href="#map"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 mt-2 text-[#7A2E3A] hover:underline font-semibold"
+          >
+            <span id="mapsLinkText">Open in Maps</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stacked Link Cards with Thumbnails -->
+    <section aria-label="Studio links" class="space-y-3 mb-8">
+      <div id="stackedLinksList" class="space-y-3">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="mt-auto pt-4 pb-2 text-center text-xs text-[#6E5C5C] space-y-1">
+      <p id="footerPrimary" class="font-medium text-[#231919]">Beauty Space · @beautyspace</p>
+      <p id="footerSecondary" class="text-[11px] text-[#6E5C5C]/85">
+        Illustrative case-study link-in-bio page · Sample services &amp; links
+      </p>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       EASY-TO-EDIT CONFIGURATION BLOCK (Update text, links, menu & hours here)
+       ========================================================================= -->
+  <script>
+    const STUDIO_CONFIG = {
+      pageTitle: 'Beauty Space (@beautyspace) — Link in Bio',
+      demoPill: 'Case Study · Beauty Space',
+      name: 'Beauty Space',
+      handle: '@beautyspace',
+      bio: 'Modern manicure, brow & lash bar, and glow facial studio · Calm aesthetic · Book online below ✨',
+      avatarUrl: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=320&q=80',
+      shareUrl: 'https://beautyspace.studio',
+
+      socials: [
+        { name: 'Instagram', icon: 'instagram', url: 'https://instagram.com' },
+        { name: 'TikTok', icon: 'tiktok', url: 'https://tiktok.com' },
+        { name: 'WhatsApp', icon: 'whatsapp', url: 'https://whatsapp.com' },
+        { name: 'Telegram', icon: 'telegram', url: 'https://t.me' },
+        { name: 'Maps', icon: 'pin', url: 'https://maps.google.com' }
+      ],
+
+      featured: {
+        badge: 'Featured',
+        title: 'Reserve Your Chair or Facial',
+        subtitle: 'Instant appointment requests · Transparent studio pricing',
+        ctaText: 'Book Appointment Online',
+        ctaUrl: 'https://beautyspace.studio/book'
+      },
+
+      menuDrawerTitle: 'Popular Treatments & Base Rates',
+      menuDrawerNote: 'Sample menu',
+      services: [
+        { name: 'BIAB / Structured Gel Manicure', meta: '60 min', price: '$55' },
+        { name: 'Brow Lamination, Tint & Shaping', meta: '45 min', price: '$48' },
+        { name: 'Keratin Lash Lift & Tint', meta: '50 min', price: '$62' },
+        { name: 'Hydra-Glow Custom Facial', meta: '60 min', price: '$85' },
+        { name: 'Express Polish & Cuticle Care', meta: '35 min', price: '$35' }
+      ],
+
+      hoursDrawerTitle: 'Salon Hours',
+      hours: [
+        { days: 'Mon – Fri', time: '09:30 – 20:00' },
+        { days: 'Saturday', time: '10:00 – 18:00' },
+        { days: 'Sunday', time: 'By Appointment / Closed' }
+      ],
+      locationDrawerTitle: 'Studio Address',
+      address: '24 North Avenue, Suite 3B',
+      landmark: 'Ground floor courtyard entrance · Easy street parking nearby',
+      mapsUrl: 'https://maps.google.com',
+      mapsText: 'Open in Maps',
+
+      links: [
+        {
+          title: 'Nail Bar · BIAB, Gel Extensions & Nail Art',
+          subtitle: 'Clean cuticle work, sheer tints & custom chrome finishes',
+          url: 'https://beautyspace.studio/nails',
+          thumb: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=160&q=80',
+          badge: 'Popular'
+        },
+        {
+          title: 'Brows & Lashes · Lamination & Lash Lift',
+          subtitle: 'Fluffy lifted brows & natural curl without heavy extensions',
+          url: 'https://beautyspace.studio/brows-lashes',
+          thumb: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=160&q=80',
+          badge: ''
+        },
+        {
+          title: 'Skin Bar · Barrier Repair & Glow Facials',
+          subtitle: 'Tailored hydration, gentle exfoliation & LED calm therapy',
+          url: 'https://beautyspace.studio/skin',
+          thumb: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=160&q=80',
+          badge: ''
+        },
+        {
+          title: 'Gift Cards & Bridal / Event Group Bookings',
+          subtitle: 'Digital e-cards & private chair blocks for special days',
+          url: 'https://beautyspace.studio/gifts',
+          thumb: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=160&q=80',
+          badge: 'Gift'
+        },
+        {
+          title: 'Aftercare Guide & Prep Checklist',
+          subtitle: 'How to prep before your visit & keep results lasting longer',
+          url: 'https://beautyspace.studio/aftercare',
+          thumb: 'https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=160&q=80',
+          badge: ''
+        }
+      ],
+
+      footerPrimary: 'Beauty Space · @beautyspace',
+      footerSecondary: 'Illustrative case-study link-in-bio page · Sample services & links'
+    };
+
+    // =========================================================================
+    // RENDER & INTERACTIVITY LOGIC
+    // =========================================================================
+    function getSocialIconSvg(type) {
+      switch (type) {
+        case 'instagram':
+          return '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>';
+        case 'tiktok':
+          return '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>';
+        case 'whatsapp':
+          return '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+        case 'telegram':
+          return '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+        default:
+          return '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+      }
+    }
+
+    function renderStudioBio() {
+      document.getElementById('pageTitle').textContent = STUDIO_CONFIG.pageTitle;
+      document.getElementById('demoPill').textContent = STUDIO_CONFIG.demoPill;
+      document.getElementById('studioName').textContent = STUDIO_CONFIG.name;
+      document.getElementById('studioHandle').textContent = STUDIO_CONFIG.handle;
+      document.getElementById('studioBio').textContent = STUDIO_CONFIG.bio;
+      document.getElementById('studioAvatar').src = STUDIO_CONFIG.avatarUrl;
+      document.getElementById('studioAvatar').alt = `${STUDIO_CONFIG.name} salon avatar`;
+
+      document.getElementById('socialRow').innerHTML = STUDIO_CONFIG.socials
+        .map(
+          (item) => `
+          <a
+            href="${item.url}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="${item.name}"
+            title="${item.name}"
+            class="w-10 h-10 rounded-full bg-white hover:bg-[#F3E8E4] border border-[#C89D7C]/55 text-[#231919] hover:text-[#7A2E3A] flex items-center justify-center shadow-2xs transition-colors"
+          >
+            ${getSocialIconSvg(item.icon)}
+          </a>
+        `
+        )
+        .join('');
+    }
+
+    function renderFeaturedAndDrawers() {
+      const f = STUDIO_CONFIG.featured;
+      document.getElementById('featuredBadge').textContent = f.badge;
+      document.getElementById('featuredTitle').textContent = f.title;
+      document.getElementById('featuredSub').textContent = f.subtitle;
+      const ctaEl = document.getElementById('featuredPrimaryBtn');
+      ctaEl.textContent = f.ctaText;
+      ctaEl.href = f.ctaUrl;
+
+      document.getElementById('serviceMenuHeading').textContent = STUDIO_CONFIG.menuDrawerTitle;
+      document.getElementById('serviceMenuNote').textContent = STUDIO_CONFIG.menuDrawerNote;
+      document.getElementById('serviceMenuList').innerHTML = STUDIO_CONFIG.services
+        .map(
+          (srv) => `
+          <div class="py-2 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-semibold text-[#231919] truncate">${srv.name}</p>
+              <span class="text-[11px] text-[#6E5C5C]">${srv.meta}</span>
+            </div>
+            <span class="font-bold text-[#7A2E3A] shrink-0">${srv.price}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('hoursHeading').textContent = STUDIO_CONFIG.hoursDrawerTitle;
+      document.getElementById('hoursList').innerHTML = STUDIO_CONFIG.hours
+        .map(
+          (h) => `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[#6E5C5C]">${h.days}</span>
+            <span class="font-semibold text-[#231919]">${h.time}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('locationHeading').textContent = STUDIO_CONFIG.locationDrawerTitle;
+      document.getElementById('addressText').textContent = STUDIO_CONFIG.address;
+      document.getElementById('landmarkText').textContent = STUDIO_CONFIG.landmark;
+      const mapEl = document.getElementById('mapsLink');
+      mapEl.href = STUDIO_CONFIG.mapsUrl;
+      document.getElementById('mapsLinkText').textContent = STUDIO_CONFIG.mapsText;
+    }
+
+    function renderStackedLinks() {
+      const listEl = document.getElementById('stackedLinksList');
+      listEl.innerHTML = STUDIO_CONFIG.links
+        .map(
+          (lnk) => `
+          <a
+            href="${lnk.url}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-card group flex items-center gap-3.5 w-full rounded-2xl bg-white border border-[#C89D7C]/55 p-2.5 sm:p-3 text-left shadow-2xs"
+          >
+            <img
+              src="${lnk.thumb}"
+              alt="${lnk.title}"
+              class="w-12 h-12 sm:w-13 sm:h-13 rounded-xl object-cover bg-[#F3E8E4] shrink-0 border border-[#C89D7C]/40"
+              loading="lazy"
+            />
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold text-[#231919] group-hover:text-[#7A2E3A] transition-colors truncate">
+                  ${lnk.title}
+                </span>
+                ${
+                  lnk.badge
+                    ? `<span class="shrink-0 rounded-full bg-[#F3E8E4] border border-[#C89D7C]/50 text-[#7A2E3A] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5">${lnk.badge}</span>`
+                    : ''
+                }
+              </div>
+              <p class="text-xs text-[#6E5C5C] truncate mt-0.5">${lnk.subtitle}</p>
+            </div>
+            <span class="text-[#C89D7C] group-hover:text-[#7A2E3A] group-hover:translate-x-0.5 transition-all pr-1.5 text-sm font-bold shrink-0" aria-hidden="true">
+              ›
+            </span>
+          </a>
+        `
+        )
+        .join('');
+    }
+
+    function renderFooter() {
+      document.getElementById('footerPrimary').textContent = STUDIO_CONFIG.footerPrimary;
+      document.getElementById('footerSecondary').textContent = STUDIO_CONFIG.footerSecondary;
+    }
+
+    function setupDrawer(btnId, drawerId, chevronId) {
+      const btn = document.getElementById(btnId);
+      const drawer = document.getElementById(drawerId);
+      const chevron = document.getElementById(chevronId);
+
+      btn.addEventListener('click', () => {
+        const isOpen = !drawer.classList.contains('hidden');
+        drawer.classList.toggle('hidden', isOpen);
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        chevron.textContent = !isOpen ? '↑' : '↓';
+      });
+    }
+
+    function copyTextFallback(text) {
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    document.getElementById('shareProfileBtn').addEventListener('click', async () => {
+      const labelEl = document.getElementById('shareBtnLabel');
+      const urlToShare = STUDIO_CONFIG.shareUrl || window.location.href;
+      let copied = false;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(urlToShare);
+          copied = true;
+        } catch (err) {
+          copied = copyTextFallback(urlToShare);
+        }
+      } else {
+        copied = copyTextFallback(urlToShare);
+      }
+
+      const prevText = labelEl.textContent;
+      labelEl.textContent = copied ? 'Copied!' : urlToShare.replace(/^https?:\/\//, '');
+      setTimeout(() => {
+        labelEl.textContent = prevText || 'Share';
+      }, 1800);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderStudioBio();
+      renderFeaturedAndDrawers();
+      renderStackedLinks();
+      renderFooter();
+      setupDrawer('toggleMenuDrawerBtn', 'serviceMenuDrawer', 'menuDrawerChevron');
+      setupDrawer('toggleHoursDrawerBtn', 'hoursLocationDrawer', 'hoursDrawerChevron');
+    });
+  </script>
+</body>
+</html>
