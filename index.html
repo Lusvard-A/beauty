@@ -7,14 +7,14 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Sans+Armenian:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            display: ['"Fraunces"', 'Georgia', 'serif']
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Armenian"', 'system-ui', 'sans-serif'],
+            display: ['"Fraunces"', '"Noto Sans Armenian"', 'Georgia', 'serif']
           },
           colors: {
             ivory: '#FAF6F4',
@@ -54,26 +54,45 @@
   <!-- Main Linktree-Style Column -->
   <div class="w-full max-w-[540px] flex-1 flex flex-col">
 
-    <!-- Top Share / Copy Micro-Bar -->
+    <!-- Top Language Dropdown & Share / Copy Micro-Bar -->
     <div class="flex items-center justify-between gap-2 mb-5">
-      <span class="inline-flex items-center gap-1.5 rounded-full bg-[#F3E8E4] border border-[#C89D7C]/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#7A2E3A]">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#7A2E3A]"></span>
-        <span id="demoPill">Case Study · Beauty Space</span>
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-[#F3E8E4] border border-[#C89D7C]/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#7A2E3A] truncate">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#7A2E3A] shrink-0"></span>
+        <span id="demoPill" class="truncate">Case Study · Beauty Space</span>
       </span>
 
-      <button
-        type="button"
-        id="shareProfileBtn"
-        class="inline-flex items-center gap-1.5 min-h-[38px] rounded-full bg-white hover:bg-[#F3E8E4] text-[#231919] border border-[#C89D7C]/60 px-3.5 py-1.5 text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
-        aria-label="Copy Beauty Space profile link"
-      >
-        <svg class="w-3.5 h-3.5 text-[#7A2E3A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-          <polyline points="16 6 12 2 8 6" />
-          <line x1="12" y1="2" x2="12" y2="15" />
-        </svg>
-        <span id="shareBtnLabel">Share</span>
-      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Trilingual Choosing List (Armenian / English / Russian) -->
+        <div class="relative">
+          <label for="langSelect" class="sr-only">Language</label>
+          <select
+            id="langSelect"
+            aria-label="Choose language"
+            class="appearance-none min-h-[38px] rounded-full bg-white hover:bg-[#F3E8E4] text-[#231919] border border-[#C89D7C]/60 pl-3 pr-7 py-1.5 text-xs font-semibold shadow-2xs transition-colors cursor-pointer focus:outline-none focus:border-[#7A2E3A]"
+          >
+            <option value="hy">🇦🇲 Հայերեն</option>
+            <option value="en" selected>🇬🇧 English</option>
+            <option value="ru">🇷🇺 Русский</option>
+          </select>
+          <span class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-[#7A2E3A] font-bold" aria-hidden="true">
+            ▾
+          </span>
+        </div>
+
+        <button
+          type="button"
+          id="shareProfileBtn"
+          class="inline-flex items-center gap-1.5 min-h-[38px] rounded-full bg-white hover:bg-[#F3E8E4] text-[#231919] border border-[#C89D7C]/60 px-3.5 py-1.5 text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
+          aria-label="Copy Beauty Space profile link"
+        >
+          <svg class="w-3.5 h-3.5 text-[#7A2E3A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+            <polyline points="16 6 12 2 8 6" />
+            <line x1="12" y1="2" x2="12" y2="15" />
+          </svg>
+          <span id="shareBtnLabel">Share</span>
+        </button>
+      </div>
     </div>
 
     <!-- Profile Header: Circular Avatar, Handle & Bio -->
@@ -143,8 +162,8 @@
           aria-controls="serviceMenuDrawer"
           class="min-h-[42px] rounded-xl bg-[#F3E8E4] hover:bg-[#EAD8D2] border border-[#C89D7C]/55 text-[#231919] text-xs font-semibold px-3 py-2 flex items-center justify-between gap-1.5 transition-colors cursor-pointer"
         >
-          <span id="menuDrawerBtnText">Service Menu</span>
-          <span id="menuDrawerChevron" class="text-[#7A2E3A] font-bold">↓</span>
+          <span id="menuDrawerBtnText" class="truncate">Service Menu</span>
+          <span id="menuDrawerChevron" class="text-[#7A2E3A] font-bold shrink-0">↓</span>
         </button>
 
         <button
@@ -154,18 +173,18 @@
           aria-controls="hoursLocationDrawer"
           class="min-h-[42px] rounded-xl bg-[#F3E8E4] hover:bg-[#EAD8D2] border border-[#C89D7C]/55 text-[#231919] text-xs font-semibold px-3 py-2 flex items-center justify-between gap-1.5 transition-colors cursor-pointer"
         >
-          <span id="hoursDrawerBtnText">Hours &amp; Location</span>
-          <span id="hoursDrawerChevron" class="text-[#7A2E3A] font-bold">↓</span>
+          <span id="hoursDrawerBtnText" class="truncate">Hours &amp; Location</span>
+          <span id="hoursDrawerChevron" class="text-[#7A2E3A] font-bold shrink-0">↓</span>
         </button>
       </div>
 
       <!-- Expandable Drawer 1: Service Menu -->
       <div id="serviceMenuDrawer" class="hidden mt-3.5 pt-3.5 border-t border-[#C89D7C]/40 space-y-2.5">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <h3 id="serviceMenuHeading" class="text-xs font-bold uppercase tracking-wider text-[#7A2E3A]">
             Popular Treatments &amp; Base Rates
           </h3>
-          <span id="serviceMenuNote" class="text-[11px] text-[#6E5C5C]">Sample menu</span>
+          <span id="serviceMenuNote" class="text-[11px] text-[#6E5C5C] shrink-0">Sample menu</span>
         </div>
         <div id="serviceMenuList" class="divide-y divide-[#C89D7C]/30 text-xs">
           <!-- Populated by JS -->
@@ -219,18 +238,15 @@
   </div>
 
   <!-- =========================================================================
-       EASY-TO-EDIT CONFIGURATION BLOCK (Update text, links, menu & hours here)
+       TRILINGUAL CONFIGURATION BLOCK (Armenian 'hy', English 'en', Russian 'ru')
        ========================================================================= -->
   <script>
-    const STUDIO_CONFIG = {
-      pageTitle: 'Beauty Space (@beautyspace) — Link in Bio',
-      demoPill: 'Case Study · Beauty Space',
-      name: 'Beauty Space',
+    const SHARED_ASSETS = {
       handle: '@beautyspace',
-      bio: 'Modern manicure, brow & lash bar, and glow facial studio · Calm aesthetic · Book online below ✨',
       avatarUrl: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=320&q=80',
       shareUrl: 'https://beautyspace.studio',
-
+      bookingUrl: 'https://beautyspace.studio/book',
+      mapsUrl: 'https://maps.google.com',
       socials: [
         { name: 'Instagram', icon: 'instagram', url: 'https://instagram.com' },
         { name: 'TikTok', icon: 'tiktok', url: 'https://tiktok.com' },
@@ -238,78 +254,228 @@
         { name: 'Telegram', icon: 'telegram', url: 'https://t.me' },
         { name: 'Maps', icon: 'pin', url: 'https://maps.google.com' }
       ],
+      linkMeta: [
+        {
+          url: 'https://beautyspace.studio/nails',
+          thumb: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=160&q=80'
+        },
+        {
+          url: 'https://beautyspace.studio/brows-lashes',
+          thumb: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=160&q=80'
+        },
+        {
+          url: 'https://beautyspace.studio/skin',
+          thumb: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=160&q=80'
+        },
+        {
+          url: 'https://beautyspace.studio/gifts',
+          thumb: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=160&q=80'
+        },
+        {
+          url: 'https://beautyspace.studio/aftercare',
+          thumb: 'https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=160&q=80'
+        }
+      ]
+    };
 
-      featured: {
-        badge: 'Featured',
-        title: 'Reserve Your Chair or Facial',
-        subtitle: 'Instant appointment requests · Transparent studio pricing',
-        ctaText: 'Book Appointment Online',
-        ctaUrl: 'https://beautyspace.studio/book'
+    const TRANSLATIONS = {
+      hy: {
+        pageTitle: 'Beauty Space (@beautyspace) — Բիո հղումներ',
+        demoPill: 'Օրինակ · Beauty Space',
+        shareBtn: 'Կիսվել',
+        copiedBtn: 'Պատճենված է',
+        name: 'Beauty Space',
+        bio: 'Ժամանակակից մատնահարդարման, հոնքերի և թարթիչների, ինչպես նաև դեմքի խնամքի ստուդիա · Հանգիստ միջավայր · Ամրագրեք առցանց ✨',
+        featured: {
+          badge: 'Առաջարկվող',
+          title: 'Ամրագրեք Ձեր Այցը Առցանց',
+          subtitle: 'Արագ առցանց գրանցում · Թափանցիկ գնացուցակ',
+          ctaText: 'Ամրագրել Այցը'
+        },
+        menuBtnText: 'Ծառայություններ',
+        hoursBtnText: 'Ժամեր և Հասցե',
+        menuDrawerTitle: 'Հիմնական Ծառայություններ և Գներ',
+        menuDrawerNote: 'Օրինակելի ցանկ',
+        services: [
+          { name: 'BIAB / Ամրացնող գել-լաք մատնահարդարում', meta: '60 րոպե', price: '14,000 ֏' },
+          { name: 'Հոնքերի լամինացիա, ներկում և ձևավորում', meta: '45 րոպե', price: '12,000 ֏' },
+          { name: 'Թարթիչների կերատինային լամինացիա', meta: '50 րոպե', price: '15,000 ֏' },
+          { name: 'Խոնավացնող և փայլ հաղորդող խնամք', meta: '60 րոպե', price: '22,000 ֏' },
+          { name: 'Դասական մաքրում և խնամք', meta: '35 րոպե', price: '8,500 ֏' }
+        ],
+        hoursDrawerTitle: 'Աշխատանքային Ժամեր',
+        hours: [
+          { days: 'Երկ – Ուրբ', time: '09:30 – 20:00' },
+          { days: 'Շաբաթ', time: '10:00 – 18:00' },
+          { days: 'Կիրակի', time: 'Նախնական գրանցմամբ / Փակ' }
+        ],
+        locationDrawerTitle: 'Ստուդիայի Հասցե',
+        address: 'Հյուսիսային պողոտա 24, սրահ 3B',
+        landmark: 'Մուտքը բակի կողմից · Հարմարավետ կայանատեղի մոտակայքում',
+        mapsText: 'Բացել քարտեզում',
+        links: [
+          {
+            title: 'Մատնահարդարում · BIAB, Գել և Դիզայն',
+            subtitle: 'Խնամված կուտիկուլա, նուրբ երանգներ և ժամանակակից դիզայն',
+            badge: 'Հայտնի'
+          },
+          {
+            title: 'Հոնքեր և Թարթիչներ · Լամինացիա',
+            subtitle: 'Բնական ծավալ և խնամված տեսք առանց ծանրացման',
+            badge: ''
+          },
+          {
+            title: 'Մաշկի Խնամք · Խոնավացնող Պրոցեդուրաներ',
+            subtitle: 'Անհատական խնամք, նուրբ պիլինգ և հանգստացնող LED թերապիա',
+            badge: ''
+          },
+          {
+            title: 'Նվեր Քարտեր և Հարսանեկան Ամրագրումներ',
+            subtitle: 'Թվային նվեր քարտեր և խմբային այցեր հատուկ առիթների համար',
+            badge: 'Նվեր'
+          },
+          {
+            title: 'Խնամքի Ուղեցույց և Նախապատրաստում',
+            subtitle: 'Ինչպես պատրաստվել այցին և երկար պահպանել արդյունքը',
+            badge: ''
+          }
+        ],
+        footerPrimary: 'Beauty Space · @beautyspace',
+        footerSecondary: 'Ցուցադրական բիո-էջ · Օրինակելի ծառայություններ և հղումներ'
       },
 
-      menuDrawerTitle: 'Popular Treatments & Base Rates',
-      menuDrawerNote: 'Sample menu',
-      services: [
-        { name: 'BIAB / Structured Gel Manicure', meta: '60 min', price: '$55' },
-        { name: 'Brow Lamination, Tint & Shaping', meta: '45 min', price: '$48' },
-        { name: 'Keratin Lash Lift & Tint', meta: '50 min', price: '$62' },
-        { name: 'Hydra-Glow Custom Facial', meta: '60 min', price: '$85' },
-        { name: 'Express Polish & Cuticle Care', meta: '35 min', price: '$35' }
-      ],
+      en: {
+        pageTitle: 'Beauty Space (@beautyspace) — Link in Bio',
+        demoPill: 'Case Study · Beauty Space',
+        shareBtn: 'Share',
+        copiedBtn: 'Copied!',
+        name: 'Beauty Space',
+        bio: 'Modern manicure, brow & lash bar, and glow facial studio · Calm aesthetic · Book online below ✨',
+        featured: {
+          badge: 'Featured',
+          title: 'Reserve Your Chair or Facial',
+          subtitle: 'Instant appointment requests · Transparent studio pricing',
+          ctaText: 'Book Appointment Online'
+        },
+        menuBtnText: 'Service Menu',
+        hoursBtnText: 'Hours & Location',
+        menuDrawerTitle: 'Popular Treatments & Base Rates',
+        menuDrawerNote: 'Sample menu',
+        services: [
+          { name: 'BIAB / Structured Gel Manicure', meta: '60 min', price: '$55' },
+          { name: 'Brow Lamination, Tint & Shaping', meta: '45 min', price: '$48' },
+          { name: 'Keratin Lash Lift & Tint', meta: '50 min', price: '$62' },
+          { name: 'Hydra-Glow Custom Facial', meta: '60 min', price: '$85' },
+          { name: 'Express Polish & Cuticle Care', meta: '35 min', price: '$35' }
+        ],
+        hoursDrawerTitle: 'Salon Hours',
+        hours: [
+          { days: 'Mon – Fri', time: '09:30 – 20:00' },
+          { days: 'Saturday', time: '10:00 – 18:00' },
+          { days: 'Sunday', time: 'By Appointment / Closed' }
+        ],
+        locationDrawerTitle: 'Studio Address',
+        address: '24 North Avenue, Suite 3B',
+        landmark: 'Ground floor courtyard entrance · Easy street parking nearby',
+        mapsText: 'Open in Maps',
+        links: [
+          {
+            title: 'Nail Bar · BIAB, Gel Extensions & Nail Art',
+            subtitle: 'Clean cuticle work, sheer tints & custom chrome finishes',
+            badge: 'Popular'
+          },
+          {
+            title: 'Brows & Lashes · Lamination & Lash Lift',
+            subtitle: 'Fluffy lifted brows & natural curl without heavy extensions',
+            badge: ''
+          },
+          {
+            title: 'Skin Bar · Barrier Repair & Glow Facials',
+            subtitle: 'Tailored hydration, gentle exfoliation & LED calm therapy',
+            badge: ''
+          },
+          {
+            title: 'Gift Cards & Bridal / Event Group Bookings',
+            subtitle: 'Digital e-cards & private chair blocks for special days',
+            badge: 'Gift'
+          },
+          {
+            title: 'Aftercare Guide & Prep Checklist',
+            subtitle: 'How to prep before your visit & keep results lasting longer',
+            badge: ''
+          }
+        ],
+        footerPrimary: 'Beauty Space · @beautyspace',
+        footerSecondary: 'Illustrative case-study link-in-bio page · Sample services & links'
+      },
 
-      hoursDrawerTitle: 'Salon Hours',
-      hours: [
-        { days: 'Mon – Fri', time: '09:30 – 20:00' },
-        { days: 'Saturday', time: '10:00 – 18:00' },
-        { days: 'Sunday', time: 'By Appointment / Closed' }
-      ],
-      locationDrawerTitle: 'Studio Address',
-      address: '24 North Avenue, Suite 3B',
-      landmark: 'Ground floor courtyard entrance · Easy street parking nearby',
-      mapsUrl: 'https://maps.google.com',
-      mapsText: 'Open in Maps',
-
-      links: [
-        {
-          title: 'Nail Bar · BIAB, Gel Extensions & Nail Art',
-          subtitle: 'Clean cuticle work, sheer tints & custom chrome finishes',
-          url: 'https://beautyspace.studio/nails',
-          thumb: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=160&q=80',
-          badge: 'Popular'
+      ru: {
+        pageTitle: 'Beauty Space (@beautyspace) — Ссылки в био',
+        demoPill: 'Кейс · Beauty Space',
+        shareBtn: 'Поделиться',
+        copiedBtn: 'Скопировано!',
+        name: 'Beauty Space',
+        bio: 'Современная студия маникюра, бровей, ресниц и ухода за кожей · Спокойная эстетика · Онлайн-запись ниже ✨',
+        featured: {
+          badge: 'Рекомендуем',
+          title: 'Запишитесь на Маникюр или Уход',
+          subtitle: 'Быстрая онлайн-запись · Прозрачный прайс студии',
+          ctaText: 'Записаться Онлайн'
         },
-        {
-          title: 'Brows & Lashes · Lamination & Lash Lift',
-          subtitle: 'Fluffy lifted brows & natural curl without heavy extensions',
-          url: 'https://beautyspace.studio/brows-lashes',
-          thumb: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=160&q=80',
-          badge: ''
-        },
-        {
-          title: 'Skin Bar · Barrier Repair & Glow Facials',
-          subtitle: 'Tailored hydration, gentle exfoliation & LED calm therapy',
-          url: 'https://beautyspace.studio/skin',
-          thumb: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=160&q=80',
-          badge: ''
-        },
-        {
-          title: 'Gift Cards & Bridal / Event Group Bookings',
-          subtitle: 'Digital e-cards & private chair blocks for special days',
-          url: 'https://beautyspace.studio/gifts',
-          thumb: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=160&q=80',
-          badge: 'Gift'
-        },
-        {
-          title: 'Aftercare Guide & Prep Checklist',
-          subtitle: 'How to prep before your visit & keep results lasting longer',
-          url: 'https://beautyspace.studio/aftercare',
-          thumb: 'https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=160&q=80',
-          badge: ''
-        }
-      ],
-
-      footerPrimary: 'Beauty Space · @beautyspace',
-      footerSecondary: 'Illustrative case-study link-in-bio page · Sample services & links'
+        menuBtnText: 'Прайс-лист',
+        hoursBtnText: 'Часы и Адрес',
+        menuDrawerTitle: 'Популярные Услуги и Цены',
+        menuDrawerNote: 'Пример прайса',
+        services: [
+          { name: 'BIAB / Укрепляющий гель-маникюр', meta: '60 мин', price: '4 500 ₽' },
+          { name: 'Ламинирование, окрашивание и коррекция бровей', meta: '45 мин', price: '3 800 ₽' },
+          { name: 'Кератиновое ламинирование ресниц', meta: '50 мин', price: '4 900 ₽' },
+          { name: 'Увлажняющий уход для сияния кожи', meta: '60 мин', price: '6 800 ₽' },
+          { name: 'Экспресс-маникюр и уход за кутикулой', meta: '35 мин', price: '2 800 ₽' }
+        ],
+        hoursDrawerTitle: 'Часы Работы',
+        hours: [
+          { days: 'Пн – Пт', time: '09:30 – 20:00' },
+          { days: 'Суббота', time: '10:00 – 18:00' },
+          { days: 'Воскресенье', time: 'По записи / Выходной' }
+        ],
+        locationDrawerTitle: 'Адрес Студии',
+        address: 'Северный проспект, 24, офис 3B',
+        landmark: 'Вход со двора на 1 этаже · Удобная парковка рядом',
+        mapsText: 'Открыть на карте',
+        links: [
+          {
+            title: 'Ногтевой сервис · BIAB, Гель и Дизайн',
+            subtitle: 'Аккуратный маникюр, нюдовые оттенки и трендовые покрытия',
+            badge: 'Хит'
+          },
+          {
+            title: 'Брови и Ресницы · Ламинирование',
+            subtitle: 'Естественный изгиб и ухоженные брови без утяжеления',
+            badge: ''
+          },
+          {
+            title: 'Уход за Кожей · Увлажнение и Сияние',
+            subtitle: 'Индивидуальные программы, мягкий пилинг и LED-терапия',
+            badge: ''
+          },
+          {
+            title: 'Подарочные Сертификаты и Свадебные Брони',
+            subtitle: 'Электронные сертификаты и запись для особых событий',
+            badge: 'Подарок'
+          },
+          {
+            title: 'Памятка по Уходу и Подготовке к Визиту',
+            subtitle: 'Как подготовиться к процедуре и сохранить эффект надолго',
+            badge: ''
+          }
+        ],
+        footerPrimary: 'Beauty Space · @beautyspace',
+        footerSecondary: 'Демонстрационная страница ссылок · Пример услуг и прайса'
+      }
     };
+
+    let currentLang = 'en';
 
     // =========================================================================
     // RENDER & INTERACTIVITY LOGIC
@@ -329,16 +495,18 @@
       }
     }
 
-    function renderStudioBio() {
-      document.getElementById('pageTitle').textContent = STUDIO_CONFIG.pageTitle;
-      document.getElementById('demoPill').textContent = STUDIO_CONFIG.demoPill;
-      document.getElementById('studioName').textContent = STUDIO_CONFIG.name;
-      document.getElementById('studioHandle').textContent = STUDIO_CONFIG.handle;
-      document.getElementById('studioBio').textContent = STUDIO_CONFIG.bio;
-      document.getElementById('studioAvatar').src = STUDIO_CONFIG.avatarUrl;
-      document.getElementById('studioAvatar').alt = `${STUDIO_CONFIG.name} salon avatar`;
+    function renderStudioBio(t) {
+      document.documentElement.lang = currentLang;
+      document.getElementById('pageTitle').textContent = t.pageTitle;
+      document.getElementById('demoPill').textContent = t.demoPill;
+      document.getElementById('shareBtnLabel').textContent = t.shareBtn;
+      document.getElementById('studioName').textContent = t.name;
+      document.getElementById('studioHandle').textContent = SHARED_ASSETS.handle;
+      document.getElementById('studioBio').textContent = t.bio;
+      document.getElementById('studioAvatar').src = SHARED_ASSETS.avatarUrl;
+      document.getElementById('studioAvatar').alt = `${t.name} salon avatar`;
 
-      document.getElementById('socialRow').innerHTML = STUDIO_CONFIG.socials
+      document.getElementById('socialRow').innerHTML = SHARED_ASSETS.socials
         .map(
           (item) => `
           <a
@@ -356,18 +524,21 @@
         .join('');
     }
 
-    function renderFeaturedAndDrawers() {
-      const f = STUDIO_CONFIG.featured;
+    function renderFeaturedAndDrawers(t) {
+      const f = t.featured;
       document.getElementById('featuredBadge').textContent = f.badge;
       document.getElementById('featuredTitle').textContent = f.title;
       document.getElementById('featuredSub').textContent = f.subtitle;
       const ctaEl = document.getElementById('featuredPrimaryBtn');
       ctaEl.textContent = f.ctaText;
-      ctaEl.href = f.ctaUrl;
+      ctaEl.href = SHARED_ASSETS.bookingUrl;
 
-      document.getElementById('serviceMenuHeading').textContent = STUDIO_CONFIG.menuDrawerTitle;
-      document.getElementById('serviceMenuNote').textContent = STUDIO_CONFIG.menuDrawerNote;
-      document.getElementById('serviceMenuList').innerHTML = STUDIO_CONFIG.services
+      document.getElementById('menuDrawerBtnText').textContent = t.menuBtnText;
+      document.getElementById('hoursDrawerBtnText').textContent = t.hoursBtnText;
+
+      document.getElementById('serviceMenuHeading').textContent = t.menuDrawerTitle;
+      document.getElementById('serviceMenuNote').textContent = t.menuDrawerNote;
+      document.getElementById('serviceMenuList').innerHTML = t.services
         .map(
           (srv) => `
           <div class="py-2 flex items-center justify-between gap-3">
@@ -381,8 +552,8 @@
         )
         .join('');
 
-      document.getElementById('hoursHeading').textContent = STUDIO_CONFIG.hoursDrawerTitle;
-      document.getElementById('hoursList').innerHTML = STUDIO_CONFIG.hours
+      document.getElementById('hoursHeading').textContent = t.hoursDrawerTitle;
+      document.getElementById('hoursList').innerHTML = t.hours
         .map(
           (h) => `
           <div class="flex items-center justify-between gap-2">
@@ -393,27 +564,28 @@
         )
         .join('');
 
-      document.getElementById('locationHeading').textContent = STUDIO_CONFIG.locationDrawerTitle;
-      document.getElementById('addressText').textContent = STUDIO_CONFIG.address;
-      document.getElementById('landmarkText').textContent = STUDIO_CONFIG.landmark;
+      document.getElementById('locationHeading').textContent = t.locationDrawerTitle;
+      document.getElementById('addressText').textContent = t.address;
+      document.getElementById('landmarkText').textContent = t.landmark;
       const mapEl = document.getElementById('mapsLink');
-      mapEl.href = STUDIO_CONFIG.mapsUrl;
-      document.getElementById('mapsLinkText').textContent = STUDIO_CONFIG.mapsText;
+      mapEl.href = SHARED_ASSETS.mapsUrl;
+      document.getElementById('mapsLinkText').textContent = t.mapsText;
     }
 
-    function renderStackedLinks() {
+    function renderStackedLinks(t) {
       const listEl = document.getElementById('stackedLinksList');
-      listEl.innerHTML = STUDIO_CONFIG.links
-        .map(
-          (lnk) => `
+      listEl.innerHTML = t.links
+        .map((lnk, index) => {
+          const meta = SHARED_ASSETS.linkMeta[index] || { url: '#', thumb: '' };
+          return `
           <a
-            href="${lnk.url}"
+            href="${meta.url}"
             target="_blank"
             rel="noopener noreferrer"
             class="link-card group flex items-center gap-3.5 w-full rounded-2xl bg-white border border-[#C89D7C]/55 p-2.5 sm:p-3 text-left shadow-2xs"
           >
             <img
-              src="${lnk.thumb}"
+              src="${meta.thumb}"
               alt="${lnk.title}"
               class="w-12 h-12 sm:w-13 sm:h-13 rounded-xl object-cover bg-[#F3E8E4] shrink-0 border border-[#C89D7C]/40"
               loading="lazy"
@@ -435,14 +607,23 @@
               ›
             </span>
           </a>
-        `
-        )
+        `;
+        })
         .join('');
     }
 
-    function renderFooter() {
-      document.getElementById('footerPrimary').textContent = STUDIO_CONFIG.footerPrimary;
-      document.getElementById('footerSecondary').textContent = STUDIO_CONFIG.footerSecondary;
+    function renderFooter(t) {
+      document.getElementById('footerPrimary').textContent = t.footerPrimary;
+      document.getElementById('footerSecondary').textContent = t.footerSecondary;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = TRANSLATIONS[lang] ? lang : 'en';
+      const t = TRANSLATIONS[currentLang];
+      renderStudioBio(t);
+      renderFeaturedAndDrawers(t);
+      renderStackedLinks(t);
+      renderFooter(t);
     }
 
     function setupDrawer(btnId, drawerId, chevronId) {
@@ -474,7 +655,8 @@
 
     document.getElementById('shareProfileBtn').addEventListener('click', async () => {
       const labelEl = document.getElementById('shareBtnLabel');
-      const urlToShare = STUDIO_CONFIG.shareUrl || window.location.href;
+      const t = TRANSLATIONS[currentLang];
+      const urlToShare = SHARED_ASSETS.shareUrl || window.location.href;
       let copied = false;
 
       if (navigator.clipboard && window.isSecureContext) {
@@ -488,18 +670,19 @@
         copied = copyTextFallback(urlToShare);
       }
 
-      const prevText = labelEl.textContent;
-      labelEl.textContent = copied ? 'Copied!' : urlToShare.replace(/^https?:\/\//, '');
+      labelEl.textContent = copied ? t.copiedBtn : urlToShare.replace(/^https?:\/\//, '');
       setTimeout(() => {
-        labelEl.textContent = prevText || 'Share';
+        labelEl.textContent = TRANSLATIONS[currentLang].shareBtn;
       }, 1800);
     });
 
+    document.getElementById('langSelect').addEventListener('change', (e) => {
+      applyLanguage(e.target.value);
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
-      renderStudioBio();
-      renderFeaturedAndDrawers();
-      renderStackedLinks();
-      renderFooter();
+      const selectEl = document.getElementById('langSelect');
+      applyLanguage(selectEl.value);
       setupDrawer('toggleMenuDrawerBtn', 'serviceMenuDrawer', 'menuDrawerChevron');
       setupDrawer('toggleHoursDrawerBtn', 'hoursLocationDrawer', 'hoursDrawerChevron');
     });
